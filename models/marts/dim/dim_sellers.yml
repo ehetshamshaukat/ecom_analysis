@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: dim_sellers
+    config:
+      schema: star
+      transient: true 
+      materialized: incremental
+      incremental_strategy: merge 
+      unique_key: dbt_scd_id
+      on_schema_change: sync_columns
+      tags:
+        - dim

@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fact_shipment
+    config:
+      materialized: incremental
+      incremental_strategy: merge
+      unique_key: shipment_id
+      schema: star
+      tags:
+        - fact

@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: mart_monthly_kpis
+    config:
+      materialized: incremental
+      incremental_strategy: merge
+      schema: mart
+      unique_key:  report_month

@@ -1,0 +1,110 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ecom
+    tables:
+     - name: raw_customers
+       description: 'data related to customers'
+       columns:
+         - name: customer_id
+         - name: email 
+         - name: country 
+         - name: city
+         - name: signup_date
+         - name: loyalty_tier
+         - name: customer_created_at  
+         - name: customer_updated_at
+         - name: record_inserted_at
+
+     - name: raw_orders 
+       description: 
+       columns:
+         - name: order_id 
+         - name: customer_id  
+         - name: order_timestamp 
+         - name: order_status
+         - name: promo_code 
+         - name: country 
+         - name: order_created_at
+         - name: order_updated_at
+         - name: record_inserted_at
+
+     - name: raw_order_items
+       description: done
+       columns:
+         - name: order_item_id 
+         - name: order_id 
+         - name: product_id
+         - name: seller_id  
+         - name: quantity 
+         - name: unit_price 
+         - name: created_at
+         - name: record_inserted_at
+
+
+
+     - name: raw_products
+       description:
+       columns:
+         - name: product_id 
+         - name: product_name
+         - name: brand 
+         - name: category 
+         - name: sub_category
+         - name: seller_id 
+         - name: list_price 
+         - name: product_created_at
+         - name: product_updated_at
+         - name: record_inserted_at
+
+
+     - name: raw_promotions
+       description:
+       columns:
+         - name: promo_code 
+           data_tests:
+            - unique 
+            - not_null
+         - name: discount_pct 
+         - name: promo_type
+         - name: start_date 
+         - name: end_date
+         - name: created_at
+         - name: record_inserted_at
+
+
+     - name: raw_payments
+       description: 'details about payment table'
+       columns:
+         - name: payment_id 
+         - name: order_id 
+         - name: payment_amount 
+         - name: payment_method
+         - name: payment_status 
+         - name: payment_timestamp
+         - name: created_at
+         - name: record_inserted_at
+
+     - name: raw_sellers
+       description:
+       columns:
+         - name: seller_id 
+         - name: seller_name 
+         - name: country 
+         - name: commission_pct 
+         - name: seller_status 
+         - name: seller_created_at 
+         - name: seller_updated_at
+         - name: record_inserted_at
+
+     - name: raw_shipments 
+       description:
+       columns:
+         - name: shipment_id 
+         - name: order_id 
+         - name: shipped_at 
+         - name: delivered_at 
+         - name: delivery_status
+         - name: created_at
+         - name: record_inserted_at

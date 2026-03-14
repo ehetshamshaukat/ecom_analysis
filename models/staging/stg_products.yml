@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_products
+    config:
+      materialized: incremental
+      incremental_strategy: merge 
+      unique_key: product_id
+      transient: true 
+      schema: transformed
+      tags:
+        - stg

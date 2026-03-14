@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: product_performance
+    config:
+      materialized: incremental
+      incremental_strategy: merge
+      schema: mart

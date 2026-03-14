@@ -1,0 +1,14 @@
+version: 2
+
+snapshots:
+  - name: snap_promotions
+    relation: ref('stg_promotions')
+    config:
+      target_schema: snapshot
+      unique_key: promo_code
+      strategy: check
+      check_cols:
+        - discount_pct
+        - promo_type
+      tags:
+        - snapshot

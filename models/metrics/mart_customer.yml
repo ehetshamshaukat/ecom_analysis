@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: mart_customer
+    config:
+      materialized: incremental
+      incremental_strategy: merge
+      schema: mart
+      unique_key: customer_id

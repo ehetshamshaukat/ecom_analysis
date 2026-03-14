@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: dim_promotions
+    config:
+      schema: star
+      materialized: incremental
+      incremental_strategy: merge 
+      unique_key: dbt_scd_id
+      on_schema_change: sync_columns
+      tags:
+        - dim

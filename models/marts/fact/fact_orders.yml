@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fact_orders
+    config:
+      materialized: incremental
+      unique_key: order_id
+      incremental_strategy: merge
+      schema: star
+      tags:
+        - fact

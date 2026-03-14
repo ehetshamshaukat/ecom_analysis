@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_orders
+    config:
+      materialized: incremental
+      incremental_strategy: merge 
+      transient: true 
+      schema: transformed
+      tags:
+        - stg

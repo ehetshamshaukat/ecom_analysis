@@ -1,0 +1,15 @@
+version: 2
+
+snapshots:
+  - name: snap_customers
+    relation: ref('stg_customers')
+    config:
+      target_schema: snapshot
+      unique_key: customer_id
+      transient: true 
+      strategy: check 
+      check_cols:
+        - loyalty_tier
+      tags:
+        - snapshot        
+

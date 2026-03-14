@@ -1,0 +1,14 @@
+version: 2
+
+snapshots:
+  - name: snap_products
+    relation: ref('stg_products')
+    config:
+      target_schema: snapshot
+      transient: true 
+      unique_key: product_id
+      strategy: check 
+      check_cols:
+        - list_price 
+      tags:
+        - snapshot        

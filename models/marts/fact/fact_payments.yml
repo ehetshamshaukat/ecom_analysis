@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fact_payments
+    config:
+      materialized: incremental
+      unique_key: payment_id
+      incremental_strategy: merge
+      schema: star
+      tags:
+        - fact

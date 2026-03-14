@@ -1,0 +1,15 @@
+version: 2
+
+snapshots:
+  - name: snap_sellers
+    relation: ref('stg_sellers')
+    config:
+      target_schema: snapshot
+      unique_key: seller_id
+      transient: true  
+      strategy: check 
+      check_cols:
+        - commission_pct 
+        - seller_status
+      tags:
+        - snapshot        

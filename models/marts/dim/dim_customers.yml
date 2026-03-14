@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: dim_customers
+    config:
+      schema: star
+      materialized: incremental
+      unique_key: dbt_scd_id
+      incremental_strategy: merge
+      on_schema_change: sync_columns
+      tags:
+        - dim
